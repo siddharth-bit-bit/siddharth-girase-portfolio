@@ -44,7 +44,7 @@ export function clearSession(): void {
   fetch("/api/auth/logout", {
     method: "POST",
     credentials: "same-origin",
-  }).catch(() => {});
+  }).catch(() => { });
 }
 
 // Check if currently authenticated as owner via backend verification (uses HttpOnly cookie)
@@ -175,7 +175,7 @@ export async function logAdminAudit(action: string, details?: string): Promise<v
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ userAction: action, details }),
     });
-  } catch {}
+  } catch { }
 }
 
 // Retrieve audit logs

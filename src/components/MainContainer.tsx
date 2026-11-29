@@ -6,6 +6,7 @@ import Cursor from "./Cursor";
 import Landing from "./Landing";
 import Navbar from "./Navbar";
 import SocialRail from "./SocialRail";
+import Footer from "./Footer";
 import WhatIDo from "./WhatIDo";
 import Work from "./Work";
 import Showreel from "./Showreel";
@@ -31,7 +32,6 @@ const MainContainer = ({ children }: PropsWithChildren) => {
     resizeHandler();
     window.addEventListener("resize", resizeHandler);
 
-    // Keyboard shortcut for Siddharth to open Admin Dashboard: Ctrl + Shift + A
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === "A" || e.key === "a")) {
         e.preventDefault();
@@ -44,7 +44,7 @@ const MainContainer = ({ children }: PropsWithChildren) => {
       window.removeEventListener("resize", resizeHandler);
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [isDesktopView]);
+  }, []);
 
   const handleProjectsUpdated = () => {
     setWorkRefreshKey((prev) => prev + 1);
@@ -70,10 +70,7 @@ const MainContainer = ({ children }: PropsWithChildren) => {
             <About />
             <Showreel refreshTrigger={showreelRefreshKey} />
             <WhatIDo />
-            <Work
-              onOpenAdmin={() => setIsAdminOpen(true)}
-              refreshTrigger={workRefreshKey}
-            />
+            <Work onOpenAdmin={() => setIsAdminOpen(true)} refreshTrigger={workRefreshKey} />
             <TechStack />
             <Career />
             <Contact />
@@ -94,6 +91,8 @@ const MainContainer = ({ children }: PropsWithChildren) => {
         isOpen={isProfileOpen}
         onClose={() => setIsProfileOpen(false)}
       />
+
+      <Footer />
     </div>
   );
 };
